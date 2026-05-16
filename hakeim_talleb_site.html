@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hakeim Talleb — Professeur, Expert & Consultant</title>
+  <meta name="description" content="Hakeim Talleb — Professeur des Universités à Sorbonne Université. Expert en dosimétrie EM, capteurs autonomes et modélisation multiphysique. Disponible pour des missions d'expertise et de conseil." />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #1a2e4a;
+      --blue:   #2563eb;
+      --blue2:  #1d4ed8;
+      --accent: #3b82f6;
+      --light:  #eff6ff;
+      --gray:   #64748b;
+      --border: #e2e8f0;
+      --text:   #1e293b;
+      --white:  #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--blue2); text-decoration: underline; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: .9rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 700; font-size: 1rem; color: var(--navy);
+      letter-spacing: -.5px;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--gray);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .nav-cta {
+      background: var(--blue); color: var(--white) !important;
+      padding: .45rem 1.2rem; border-radius: 6px;
+      font-weight: 600 !important; font-size: .85rem !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--blue2) !important; text-decoration: none !important; }
+
+    /* ── Sections ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: .75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: .6rem;
+    }
+    h2 {
+      font-size: 2rem; font-weight: 800; color: var(--navy);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-intro {
+      font-size: 1.05rem; color: var(--gray);
+      max-width: 680px; margin-bottom: 3rem;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 60%, #1d4ed8 100%);
+      padding: 7rem 2rem 6rem;
+      color: var(--white);
+    }
+    .hero-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 3rem; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px;
+      padding: .4rem 1rem;
+      font-size: .8rem; font-weight: 600;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 1.4rem;
+    }
+    .hero-badge::before {
+      content: ""; width: 8px; height: 8px;
+      background: #22c55e; border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; } 50% { opacity:.4; }
+    }
+    #hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: .8rem;
+    }
+    .hero-title {
+      font-size: 1.1rem; color: rgba(255,255,255,.75);
+      margin-bottom: .4rem; font-weight: 400;
+    }
+    .hero-sub {
+      font-size: .95rem; color: rgba(255,255,255,.6);
+      margin-bottom: 2rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--white); color: var(--navy);
+      padding: .75rem 1.8rem; border-radius: 8px;
+      font-weight: 700; font-size: .95rem;
+      transition: transform .2s, box-shadow .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      text-decoration: none; color: var(--navy);
+    }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.4);
+      color: var(--white); padding: .7rem 1.6rem;
+      border-radius: 8px; font-weight: 600; font-size: .95rem;
+      transition: background .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.1); text-decoration: none; color: var(--white); }
+
+    /* Stats strip */
+    .hero-stats {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      padding: 1.6rem 2rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius);
+      margin-top: 2.5rem;
+      max-width: 1100px; margin-left: auto; margin-right: auto;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--white); }
+    .stat-lbl { font-size: .75rem; color: rgba(255,255,255,.6); font-weight: 500; letter-spacing: .5px; }
+
+    /* ── À propos ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 3fr 2fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p { color: var(--gray); margin-bottom: 1rem; font-size: 1rem; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .tag {
+      background: var(--light); color: var(--blue2);
+      padding: .35rem .9rem; border-radius: 50px;
+      font-size: .8rem; font-weight: 600;
+    }
+    .about-card {
+      background: var(--light); border-radius: var(--radius);
+      padding: 1.8rem; border: 1px solid var(--border);
+    }
+    .about-card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 1rem; font-weight: 700; }
+    .about-item {
+      display: flex; align-items: flex-start; gap: .8rem;
+      margin-bottom: .9rem;
+    }
+    .about-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--blue); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .about-item-text { font-size: .88rem; color: var(--gray); line-height: 1.4; }
+    .about-item-text strong { color: var(--navy); font-weight: 600; }
+
+    /* ── Expertises ── */
+    #expertises { background: #f8fafc; }
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .expertise-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 1.8rem; border: 1px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .expertise-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .expertise-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--light); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1rem;
+    }
+    .expertise-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: .6rem; }
+    .expertise-card p { font-size: .88rem; color: var(--gray); line-height: 1.5; }
+    .expertise-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .expertise-tag {
+      background: var(--light); color: var(--blue2);
+      padding: .2rem .65rem; border-radius: 50px;
+      font-size: .72rem; font-weight: 600;
+    }
+
+    /* ── Recherche ── */
+    #recherche { background: var(--white); }
+    .research-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 4rem; }
+    .publications h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 1.2rem; font-weight: 700; }
+    .pub-item {
+      padding: 1.2rem; border-left: 3px solid var(--accent);
+      margin-bottom: 1rem; background: #f8fafc; border-radius: 0 8px 8px 0;
+    }
+    .pub-title { font-size: .92rem; font-weight: 600; color: var(--navy); margin-bottom: .3rem; }
+    .pub-authors { font-size: .82rem; color: var(--gray); }
+    .pub-journal { font-size: .82rem; color: var(--blue); font-style: italic; margin-top: .2rem; }
+
+    .research-highlights h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 1.2rem; font-weight: 700; }
+    .highlight-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+    .highlight-num {
+      font-size: 1.5rem; font-weight: 900; color: var(--accent);
+      line-height: 1; flex-shrink: 0; min-width: 48px;
+    }
+    .highlight-text { font-size: .88rem; color: var(--gray); }
+    .highlight-text strong { color: var(--navy); }
+
+    /* ── Responsabilités ── */
+    #responsabilites { background: #f8fafc; }
+    .resp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .resp-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 1.8rem; border: 1px solid var(--border);
+    }
+    .resp-card-header { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+    .resp-logo {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--navy); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 900; flex-shrink: 0;
+      font-family: serif;
+    }
+    .resp-card-title { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .resp-card-sub { font-size: .8rem; color: var(--gray); }
+    .resp-card p { font-size: .88rem; color: var(--gray); line-height: 1.5; }
+
+    /* ── Contact ── */
+    #contact { background: var(--navy); color: var(--white); }
+    #contact .container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    #contact h2 { color: var(--white); }
+    #contact .section-intro { color: rgba(255,255,255,.7); }
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: center;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px; padding: 1rem 1.2rem;
+    }
+    .contact-item-icon {
+      font-size: 1.3rem; width: 40px; text-align: center; flex-shrink: 0;
+    }
+    .contact-item-text { font-size: .88rem; }
+    .contact-item-label { color: rgba(255,255,255,.5); font-size: .75rem; margin-bottom: .1rem; }
+    .contact-item-value { color: var(--white); font-weight: 500; }
+    .contact-item-value a { color: var(--accent); }
+
+    .contact-form-block {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius); padding: 2rem;
+    }
+    .contact-form-block h3 { color: var(--white); font-size: 1.05rem; margin-bottom: 1rem; }
+    .contact-form-block p { color: rgba(255,255,255,.65); font-size: .9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+    .contact-domains { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .contact-domain {
+      background: rgba(255,255,255,.1); color: rgba(255,255,255,.85);
+      padding: .35rem .9rem; border-radius: 50px;
+      font-size: .8rem; font-weight: 500;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .contact-mailto {
+      display: inline-flex; align-items: center; gap: .5rem;
+      margin-top: 1.5rem;
+      background: var(--blue); color: var(--white);
+      padding: .75rem 1.6rem; border-radius: 8px;
+      font-weight: 700; font-size: .95rem;
+      transition: background .2s;
+    }
+    .contact-mailto:hover { background: var(--accent); text-decoration: none; color: var(--white); }
+
+    /* ── Footer ── */
+    footer {
+      background: #0f1f36;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      color: rgba(255,255,255,.4);
+      font-size: .82rem;
+    }
+    footer span { color: rgba(255,255,255,.25); margin: 0 .5rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .about-grid, .research-grid, #contact .container { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { justify-content: center; }
+      .nav-links { display: none; }
+      h2 { font-size: 1.6rem; }
+      section { padding: 3.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Hakeim <span>Talleb</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">Profil</a></li>
+      <li><a href="#expertises">Expertises</a></li>
+      <li><a href="#recherche">Recherche</a></li>
+      <li><a href="#responsabilites">Responsabilités</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">Disponible pour des missions d'expertise</div>
+      <h1>Hakeim Talleb</h1>
+      <p class="hero-title">Professeur des Universités · Sorbonne Université · CNU 63</p>
+      <p class="hero-sub">Laboratoire GeePs (UMR 8507 CNRS · CentraleSupélec · Sorbonne Université)</p>
+      <div class="hero-buttons">
+        <a href="#expertises" class="btn-primary">Voir mes expertises</a>
+        <a href="#contact" class="btn-outline">Me contacter</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats container">
+    <div class="stat"><div class="stat-num">29</div><div class="stat-lbl">Articles RICL</div></div>
+    <div class="stat"><div class="stat-num">13</div><div class="stat-lbl">Thèses encadrées</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Projets portés</div></div>
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">Ans d'expertise</div></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-lbl">Brevet (SATT Lutech)</div></div>
+    <div class="stat"><div class="stat-num">1,5 M€</div><div class="stat-lbl">Budget T-CAPES</div></div>
+  </div>
+</section>
+
+<!-- ═══ À PROPOS ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-label">À propos</span>
+        <h2>Recherche, expertise<br>et engagement collectif</h2>
+        <p>
+          Expert en électronique, électromagnétisme et modélisation multiphysique, je suis Professeur
+          des Universités à Sorbonne Université et Directeur adjoint du laboratoire GeePs
+          (UMR 8507 CNRS · CentraleSupélec). Mes activités se situent à l'interface de la physique
+          des matériaux fonctionnels, de l'instrumentation et des capteurs autonomes pour
+          la santé et l'environnement.
+        </p>
+        <p>
+          Expert national auprès de l'ANSES depuis 2019 sur les questions de dosimétrie
+          électromagnétique, je contribue également à la structuration transdisciplinaire de
+          l'Alliance Sorbonne Université en tant que Directeur adjoint de l'initiative
+          <strong>T-CAPES</strong> (Capteurs pour l'Environnement et la Santé, budget 1,5 M€ sur 5 ans).
+        </p>
+        <p>
+          Je suis disponible pour des <strong>missions d'expertise, d'évaluation et de conseil
+          scientifique et technologique</strong> ponctuelles, en cohérence avec mon activité principale.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Dosimétrie EM</span>
+          <span class="tag">Capteurs autonomes</span>
+          <span class="tag">Modélisation FEM</span>
+          <span class="tag">Matériaux magnétoélectriques</span>
+          <span class="tag">Energy Harvesting</span>
+          <span class="tag">CEM</span>
+          <span class="tag">E-santé</span>
+          <span class="tag">IoT</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-card">
+          <h3>Postes actuels</h3>
+          <div class="about-item">
+            <div class="about-icon">🏛</div>
+            <div class="about-item-text">
+              <strong>Professeur des Universités</strong><br>Sorbonne Université · CNU 63
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">🔬</div>
+            <div class="about-item-text">
+              <strong>Directeur adjoint</strong><br>Laboratoire GeePs (UMR 8507 CNRS)<br>Jusqu'en 2030
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">🌐</div>
+            <div class="about-item-text">
+              <strong>Directeur adjoint T-CAPES</strong><br>Initiative Alliance Sorbonne Université
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">🏥</div>
+            <div class="about-item-text">
+              <strong>Expert national ANSES</strong><br>Dosimétrie EM · depuis 2019
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERTISES ═══ -->
+<section id="expertises">
+  <div class="container">
+    <span class="section-label">Conseil & Expertise</span>
+    <h2>Domaines d'expertise proposés</h2>
+    <p class="section-intro">
+      Disponible pour des missions ponctuelles d'expertise scientifique, d'audit technique ou
+      d'évaluation de projets, dans les domaines suivants.
+    </p>
+    <div class="expertise-grid">
+
+      <div class="expertise-card">
+        <div class="expertise-icon">📡</div>
+        <h3>Dosimétrie & Conformité EM</h3>
+        <p>
+          Calcul du DAS, évaluation de l'exposition aux champs RF, maîtrise des normes ICNIRP/IEEE
+          et du cadre réglementaire européen. Modélisation numérique dans les milieux biologiques.
+        </p>
+        <div class="expertise-tags">
+          <span class="expertise-tag">5G / RFID / IoT</span>
+          <span class="expertise-tag">Implants médicaux</span>
+          <span class="expertise-tag">ICNIRP / IEEE</span>
+          <span class="expertise-tag">Audit CEM</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">⚡</div>
+        <h3>Capteurs Autonomes & Energy Harvesting</h3>
+        <p>
+          Conception et évaluation de capteurs magnétoélectriques pour la santé et l'environnement.
+          Micro-sources d'énergie pour objets connectés implantables. Analyse TRL et accompagnement
+          à la valorisation technologique.
+        </p>
+        <div class="expertise-tags">
+          <span class="expertise-tag">Capteurs sans fil</span>
+          <span class="expertise-tag">Implants biomédicaux</span>
+          <span class="expertise-tag">TRL &amp; valorisation</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">🖥</div>
+        <h3>Modélisation Multiphysique</h3>
+        <p>
+          Développement et validation de codes FEM couplant magnétique, mécanique et électrique.
+          Simulation de matériaux fonctionnels. Optimisation de dispositifs électroniques complexes.
+        </p>
+        <div class="expertise-tags">
+          <span class="expertise-tag">FEM / COMSOL</span>
+          <span class="expertise-tag">MATLAB</span>
+          <span class="expertise-tag">Composites ME</span>
+          <span class="expertise-tag">CEM</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">🔍</div>
+        <h3>Évaluation Scientifique & R&D</h3>
+        <p>
+          Évaluation de projets de R&D et d'innovations technologiques. Expertise en propriété
+          intellectuelle. Due diligence scientifique pour start-ups et investisseurs dans les
+          secteurs medtech et capteurs environnementaux.
+        </p>
+        <div class="expertise-tags">
+          <span class="expertise-tag">ANR / H2020</span>
+          <span class="expertise-tag">Brevets</span>
+          <span class="expertise-tag">Deep tech</span>
+          <span class="expertise-tag">Medtech</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RECHERCHE ═══ -->
+<section id="recherche">
+  <div class="container">
+    <span class="section-label">Activités de recherche</span>
+    <h2>Travaux scientifiques</h2>
+    <div class="research-grid">
+      <div class="publications">
+        <h3>Publications sélectives</h3>
+
+        <div class="pub-item">
+          <div class="pub-title">Multiphysics Modeling of Magnetoelectric Composite Disks by a 2D Axisymmetric Finite Element Approach</div>
+          <div class="pub-authors">S. Karimi, <strong>H. Talleb</strong></div>
+          <div class="pub-journal">Finite Elements in Analysis &amp; Design, vol. 237, 2024</div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-title">Self-biased magnetoelectric Ni/LiNbO₃/Ni for body embedded electronic energy harvesters</div>
+          <div class="pub-authors">T. Huang, L. Becerra, A. Gensbittel, Y. Zheng, <strong>H. Talleb</strong> et al.</div>
+          <div class="pub-journal">Physical Review Applied 20, 034059 — 2023</div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-title">A new nonlinear multiscale magnetostrictive approach for FEM modelling of magnetoelectric composites</div>
+          <div class="pub-authors"><strong>H. Talleb</strong>, Z. Ren</div>
+          <div class="pub-journal">Composite Structures, vol. 303, 2023</div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-title">3D Finite Element Analysis of Magnetoelectric Composites Accounting for Material Nonlinearity and Eddy Currents</div>
+          <div class="pub-authors">T. A. Do, <strong>H. Talleb</strong>, A. Gensbittel, Z. Ren</div>
+          <div class="pub-journal">IEEE Transactions on Magnetics, vol. 55 — 2019</div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-title">Experimental study of magnetoelectric transducers for power supply of small biomedical device</div>
+          <div class="pub-authors">K. Malleron, A. Gensbittel, <strong>H. Talleb</strong>, Z. Ren</div>
+          <div class="pub-journal">Microelectronics Journal — 2018</div>
+        </div>
+      </div>
+
+      <div class="research-highlights">
+        <h3>Chiffres clés</h3>
+
+        <div class="highlight-item">
+          <div class="highlight-num">29</div>
+          <div class="highlight-text"><strong>Articles RICL</strong><br>dans IEEE Trans. Magnetics, Composite Structures, Physical Review Applied...</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-num">44</div>
+          <div class="highlight-text"><strong>Conférences internationales</strong><br>COMPUMAG, CEFC, INTERMAG, PIERS, JEMS...</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-num">1</div>
+          <div class="highlight-text"><strong>Brevet soutenu par la SATT Lutech</strong><br>Matériau magnétoélectrique auto-polarisé · FR BNT239679FR00</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-num">13</div>
+          <div class="highlight-text"><strong>Thèses encadrées</strong><br>7 directions · 3 codirections · 3 encadrements</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-num">7</div>
+          <div class="highlight-text"><strong>Projets portés</strong><br>ANR BIOMEN · MITI-CNRS CAPTURE · Labex LaSIPS · MINOS...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESPONSABILITÉS ═══ -->
+<section id="responsabilites">
+  <div class="container">
+    <span class="section-label">Engagements institutionnels</span>
+    <h2>Responsabilités</h2>
+    <p class="section-intro">
+      En parallèle des activités de recherche et d'enseignement, j'assume plusieurs
+      responsabilités scientifiques et institutionnelles.
+    </p>
+    <div class="resp-grid">
+
+      <div class="resp-card">
+        <div class="resp-card-header">
+          <div class="resp-logo">G</div>
+          <div>
+            <div class="resp-card-title">Directeur adjoint — GeePs</div>
+            <div class="resp-card-sub">UMR 8507 CNRS · depuis janv. 2025</div>
+          </div>
+        </div>
+        <p>Participation à la gouvernance scientifique du laboratoire, coordination entre tutelles (SU, CNRS, CentraleSupélec), accompagnement au montage de projets.</p>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-header">
+          <div class="resp-logo">T</div>
+          <div>
+            <div class="resp-card-title">Directeur adjoint — T-CAPES</div>
+            <div class="resp-card-sub">Alliance Sorbonne Université · depuis janv. 2025</div>
+          </div>
+        </div>
+        <p>Initiative transdisciplinaire dédiée aux capteurs et à l'instrumentation pour l'Environnement et la Santé. Budget alloué : 1,5 M€ sur 5 ans.</p>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-header">
+          <div class="resp-logo">A</div>
+          <div>
+            <div class="resp-card-title">Expert national — ANSES</div>
+            <div class="resp-card-sub">Dosimétrie EM · depuis 2019</div>
+          </div>
+        </div>
+        <p>Expert attitré sur les questions de dosimétrie et de valeurs limites d'exposition aux champs électromagnétiques. Contribution à deux rapports de saisine nationale.</p>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-header">
+          <div class="resp-logo">⚖</div>
+          <div>
+            <div class="resp-card-title">IEEE France · SEE</div>
+            <div class="resp-card-sub">Sociétés savantes</div>
+          </div>
+        </div>
+        <p>Trésorier adjoint IEEE France Section (2016–2019), Secrétaire IEEE APS France (2015–2018), Membre du Comité des Relations Internationales de la SEE.</p>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-header">
+          <div class="resp-logo">🎓</div>
+          <div>
+            <div class="resp-card-title">Enseignement & Formation</div>
+            <div class="resp-card-sub">L2 → M2 · Sorbonne Université</div>
+          </div>
+        </div>
+        <p>Responsable d'UE en Électrostatique, Magnétisme et Ondes & Milieux Biologiques. Ancien Directeur des études EEA et Vice-Président de la Commission des Enseignements.</p>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-header">
+          <div class="resp-logo">🏆</div>
+          <div>
+            <div class="resp-card-title">Distinctions</div>
+            <div class="resp-card-sub">Reconnaissances institutionnelles</div>
+          </div>
+        </div>
+        <p>Médaille de bronze EIT Health (2018) · Projet lauréat i-PhD BPI France (2023) · Examinateur Concours Communs Polytechnique INP depuis plus de 15 ans.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div>
+      <span class="section-label" style="color:#93c5fd">Contact</span>
+      <h2>Travaillons ensemble</h2>
+      <p class="section-intro">
+        Vous souhaitez me solliciter pour une mission d'expertise, d'évaluation ou de conseil ?
+        N'hésitez pas à me contacter directement.
+      </p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:hakeim.talleb@sorbonne-universite.fr">hakeim.talleb@sorbonne-universite.fr</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🏛</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Laboratoire</div>
+            <div class="contact-item-value">GeePs · 4 place Jussieu, 75005 Paris</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🔗</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Laboratoire GeePs</div>
+            <div class="contact-item-value"><a href="https://www.geeps.centralesupelec.fr" target="_blank">geeps.centralesupelec.fr</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-block">
+      <h3>Expertises disponibles</h3>
+      <p>
+        Missions ponctuelles acceptées dans les domaines suivants, sous réserve de disponibilité
+        et de compatibilité avec mon activité principale à Sorbonne Université.
+      </p>
+      <div class="contact-domains">
+        <span class="contact-domain">Dosimétrie EM</span>
+        <span class="contact-domain">Audit CEM</span>
+        <span class="contact-domain">Conformité 5G / IoT</span>
+        <span class="contact-domain">Capteurs biomédicaux</span>
+        <span class="contact-domain">Energy Harvesting</span>
+        <span class="contact-domain">Modélisation FEM</span>
+        <span class="contact-domain">Évaluation ANR / H2020</span>
+        <span class="contact-domain">Propriété intellectuelle</span>
+        <span class="contact-domain">Due diligence R&D</span>
+      </div>
+      <a href="mailto:hakeim.talleb@sorbonne-universite.fr?subject=Demande%20de%20mission%20d%27expertise" class="contact-mailto">
+        ✉ Envoyer un message
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>
+    © 2026 Hakeim Talleb
+    <span>·</span>
+    Professeur des Universités · Sorbonne Université
+    <span>·</span>
+    Laboratoire GeePs UMR 8507 CNRS
+  </p>
+</footer>
+
+</body>
+</html>
